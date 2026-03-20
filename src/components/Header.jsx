@@ -1,4 +1,4 @@
-import { AppBar, Toolbar, Typography, Button, Container } from "@mui/material"
+import { AppBar, Toolbar, Typography, Button, Container, Box } from "@mui/material"
 
 function Header() {
   return (
@@ -7,18 +7,18 @@ function Header() {
         <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
 
           {/* LOGO */}
-          <Typography variant="h6">
+          <Typography variant="h6" >
             Gabriel.Dev
           </Typography>
 
           {/* MENU */}
-          <div>
-            <Button href="#home">Home</Button>
-            <Button href="#about">Sobre</Button>
-            <Button href="#projects">Projetos</Button>
-            <Button href="#services">Serviços</Button>
-            <Button href="#contact">Contato</Button>
-          </div>
+           <Box sx={{ display: "flex", gap: 2 }}>
+            <Button color="inherit" href="#home">Home</Button>
+            <Button color="inherit" href="#about">Sobre</Button>
+            <Button color="inherit" href="#projects">Projetos</Button>
+            <Button color="inherit" href="#services">Serviços</Button>
+            <Button color="inherit" href="#contact">Contato</Button>
+          </Box>
 
         </Toolbar>
       </Container>

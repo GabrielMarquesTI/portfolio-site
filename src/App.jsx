@@ -6,7 +6,7 @@ import { Box } from "@mui/material"
 
 function App() {
   return (
-    <Box sx={{backgroundColor: "background.default", minHeight: "100vh"}}>
+    <Box sx={{backgroundColor: "background.default", minHeight: "100vh", mt:"80px"}}>
       <Header />
       <Home />
       <Footer />

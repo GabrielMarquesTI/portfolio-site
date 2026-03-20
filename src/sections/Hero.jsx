@@ -2,7 +2,7 @@ import { Container, Grid, Typography, Button, Box } from "@mui/material"
 
 function Hero() {
   return (
-    <Box id="home" sx={{ py: 10 }}>
+    <Box id="home" sx={{ py: 10, mt: 8 }}>
       <Container>
         <Grid container spacing={4} alignItems="center">
 
