@@ -84,7 +84,7 @@ function Contact() {
               <Button
                 variant="contained"
                 color="success"
-                href="https://wa.me/5511999999999"
+                href="https://wa.me/5511968671332"
                 target="_blank"
               >
                 Chamar no WhatsApp

@@ -1,43 +1,65 @@
-import { Container, Grid, Typography, Button, Box } from "@mui/material"
+import { Container, Typography, Button, Box } from "@mui/material";
 
 function Hero() {
   return (
-    <Box id="home" sx={{ py: 10, mt: 8 }}>
-      <Container>
-        <Grid container spacing={4} alignItems="center">
+    <Box 
+      id="home" 
+      sx={{ 
+        py: { xs: 10, md: 20 }, 
+        display: "flex", 
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        textAlign: "center",
+        minHeight: "80vh"
+      }}
+    >
+      <Container maxWidth="md">
+        
+        {/* TITULO PRINCIPAL - CURTO E DIRETO */}
+        <Typography 
+          variant="h2" 
+          component="h1" 
+          fontWeight="900" 
+          gutterBottom
+          sx={{ fontSize: { xs: "3rem", md: "5rem" }, textTransform: "uppercase", letterSpacing: -1 }}
+        >
+          Sua empresa no automático.
+        </Typography>
 
-          {/* TEXTO */}
-          <Grid xs={12} md={6}>
-            <Typography variant="h3" fontWeight="bold" color="text.primary" gutterBottom>
-              Desenvolvedor Web
-            </Typography>
+        {/* SUBTITULO - EXPLICAÇÃO RÁPIDA */}
+        <Typography 
+          variant="h5" 
+          color="text.secondary" 
+          sx={{ mb: 4, maxWidth: "600px", mx: "auto" }}
+        >
+          Desenvolvendo sistemas e automações inteligentes 
+          para o seu negocio.
+        </Typography>
 
-            <Typography variant="h6" color="text.secondary">
-              Eu crio sites modernos, rápidos e responsivos para ajudar
-              empresas a crescerem no digital.
-            </Typography>
+        {/* BOTOES DE AÇÃO */}
+        <Box sx={{ display: "flex", gap: 2, justifyContent: "center", flexWrap: "wrap" }}>
+          <Button 
+            variant="contained" 
+            size="large" 
+            href="#projects"
+            sx={{ borderRadius: 2, px: 4, fontWeight: "bold" }}
+          >
+            Ver Soluções
+          </Button>
+          <Button 
+            variant="outlined" 
+            size="large" 
+            href="#contact"
+            sx={{ borderRadius: 2, px: 4 }}
+          >
+            Orçamento
+          </Button>
+        </Box>
 
-            <Button variant="contained" color="primary" sx={{ mt: 2 }}>
-              Ver projetos
-            </Button>
-          </Grid>
-
-          {/* IMAGEM */}
-          <Grid xs={12} md={6}>
-            <Box
-              sx={{
-                width: "100%",
-                height: 300,
-                backgroundColor: "background.paper",
-                borderRadius: 2
-              }}
-            />
-          </Grid>
-
-        </Grid>
       </Container>
     </Box>
-  )
+  );
 }
 
-export default Hero
+export default Hero;
