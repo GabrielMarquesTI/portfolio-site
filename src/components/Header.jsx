@@ -31,7 +31,7 @@ function Header() {
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: "center", width: 250 }}>
       <Typography variant="h6" sx={{ my: 2 }}>
-        Gabriel.Dev
+        Dev.Marques
       </Typography>
       <List>
         {menuItems.map((item) => (
@@ -53,7 +53,7 @@ function Header() {
             
             {/* LOGO */}
             <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
-              Gabriel.Dev
+              Dev.Marques
             </Typography>
 
             {/* MENU DESKTOP [cite: 51] */}

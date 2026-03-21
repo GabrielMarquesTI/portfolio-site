@@ -64,13 +64,13 @@ function About() {
             </Typography>
 
             <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-              {["React", "JavaScript", "HTML", "CSS", "Python"].map((tech) => (
+              {["Python", "Django", "React", "JavaScript", "HTML", "CSS", ].map((tech) => (
                 <Chip 
                   key={tech} 
                   label={tech} 
                   variant="outlined" 
                   color="primary" 
-                  sx={{ fontWeight: "600" }} 
+                  sx={{ fontWeight: "800"}} 
                 />
               ))}
             </Box>
