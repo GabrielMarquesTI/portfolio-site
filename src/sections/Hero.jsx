@@ -22,7 +22,7 @@ function Hero() {
           component="h1" 
           fontWeight="900" 
           gutterBottom
-          sx={{ fontSize: { xs: "3rem", md: "5rem" }, textTransform: "uppercase", letterSpacing: -1 }}
+          sx={{ fontSize: { xs: "3rem", md: "5rem" }, textTransform: "capitalize", letterSpacing: -1 }}
         >
           Sua empresa no automático.
         </Typography>

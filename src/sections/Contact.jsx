@@ -1,4 +1,5 @@
-import { Container, Typography, Grid, TextField, Button, Box } from "@mui/material"
+import { Container, Typography, TextField, Button, Box } from "@mui/material"
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 
 function Contact() {
 
@@ -8,93 +9,94 @@ function Contact() {
   }
 
   return (
-    <Box id="contact" sx={{ py: 10 }}>
+    <Box 
+      id="contact" 
+      sx={{ 
+        py: { xs: 8, md: 15 }, 
+        backgroundColor: "background.default" 
+      }}
+    >
       <Container>
 
-        <Typography variant="h4" fontWeight="bold" gutterBottom>
+        <Typography variant="h4" fontWeight="bold" gutterBottom sx={{ mb: 1 }}>
           Contato
         </Typography>
 
-        <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+        <Typography variant="body1" color="text.secondary" sx={{ mb: 6 }}>
           Vamos conversar sobre seu projeto? Me chame pelo WhatsApp ou envie uma mensagem.
         </Typography>
 
-        <Grid container spacing={4}>
+        {/* --- ESSA É A PARTE QUE SUBSTITUI O GRID E NÃO DÁ ERRO --- */}
+        <Box 
+          sx={{ 
+            display: "flex", 
+            flexDirection: { xs: "column", md: "row" }, // Mobile: Coluna | Desk: Linha
+            gap: 6, 
+            alignItems: "stretch" 
+          }}
+        >
 
-          {/* FORMULÁRIO */}
-          <Grid item xs={12} md={6}>
+          {/* LADO ESQUERDO: FORMULÁRIO */}
+          <Box sx={{ flex: { xs: 1, md: 1.5 } }}>
             <Box component="form" onSubmit={handleSubmit}>
-
-              <TextField
-                fullWidth
-                label="Nome"
-                margin="normal"
-                required
-              />
-
-              <TextField
-                fullWidth
-                label="Email"
-                type="email"
-                margin="normal"
-                required
-              />
-
-              <TextField
-                fullWidth
-                label="Mensagem"
-                multiline
-                rows={4}
-                margin="normal"
-                required
-              />
-
+              <TextField fullWidth label="Nome" margin="normal" required />
+              <TextField fullWidth label="Email" type="email" margin="normal" required />
+              <TextField fullWidth label="Mensagem" multiline rows={4} margin="normal" required />
+              
               <Button
                 type="submit"
                 variant="contained"
+                size="large"
                 fullWidth
-                sx={{ mt: 2 }}
+                sx={{ mt: 3, py: 1.5 }}
               >
                 Enviar mensagem
               </Button>
-
             </Box>
-          </Grid>
+          </Box>
 
-          {/* WHATSAPP */}
-          <Grid item xs={12} md={6}>
-            <Box
-              sx={{
-                height: "100%",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                gap: 2
-              }}
-            >
-
-              <Typography variant="h6">
+          {/* LADO DIREITO: WHATSAPP */}
+          <Box sx={{ flex: { xs: 1, md: 1 } }}>
+  <Box
+    sx={{
+      height: "100%",
+      p: 4, // Você pode diminuir para 3 se quiser o card ainda mais "justo"
+      borderRadius: 4,
+      backgroundColor: "background.paper",
+      border: "1px solid",
+      borderColor: "divider",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      textAlign: { xs: 'center', md: 'left' }
+    }}
+  >
+              <Typography variant="h5" fontWeight="bold" gutterBottom>
                 Fale comigo direto no WhatsApp
               </Typography>
 
-              <Typography variant="body2" color="text.secondary">
-                Respondo mais rápido por lá 🚀
+              <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+                Respondo mais rápido por lá 🚀.
               </Typography>
 
               <Button
                 variant="contained"
-                color="success"
+                size="large"
                 href="https://wa.me/5511968671332"
                 target="_blank"
+                startIcon={<WhatsAppIcon />}
+                sx={{ 
+                  py: 1.5,
+                  backgroundColor: "#25D366",
+                  "&:hover": { backgroundColor: "#128C7E" }
+                }}
               >
                 Chamar no WhatsApp
               </Button>
-
             </Box>
-          </Grid>
+          </Box>
 
-        </Grid>
-
+        </Box>
       </Container>
     </Box>
   )
